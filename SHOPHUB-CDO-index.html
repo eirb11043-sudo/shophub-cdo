@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOPHUB CDO - Online Shopping</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>SHOPHUB CDO</h1>
+  <p>Your one-stop online shop in Cagayan de Oro</p>
+  <button onclick="showCart()">Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<main>
+  <h2>Products</h2>
+  <div id="products"></div>
+
+  <div id="cartBox" style="display:none">
+    <h2>My Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: P<span id="total">0</span></h3>
+    <button onclick="checkout()">Checkout - COD</button>
+    <button onclick="showCart()">Close Cart</button>
+  </div>
+</main>
+
+<script>
+let products = [
+  {id:1001, name:"Galaxy A55 Smartphone", price:18990},
+  {id:1002, name:"Aspire Laptop", price:32990},
+  {id:1003, name:"BassPro Headphones", price:2499},
+  {id:1004, name:"Urban Walk Sneakers", price:1999},
+  {id:1005, name:"Leather Tote Bag", price:1299},
+  {id:1006, name:"Classic Cotton T-Shirt", price:499}
+];
+let cart = [];
+function showProducts(){
+  let html = "";
+  for(let p of products){
+    html += '<div class="card"><h3>'+p.name+'</h3><p>P'+p.price+'</p><button onclick="addToCart('+p.id+')">Add to Cart</button></div>';
+  }
+  document.getElementById("products").innerHTML = html;
+}
+function addToCart(id){
+  let p = products.find(x => x.id === id);
+  cart.push(p);
+  document.getElementById("cartCount").innerText = cart.length;
+  alert(p.name + " added to cart!");
+}
+function showCart(){
+  let box = document.getElementById("cartBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+  let html = "";
+  let total = 0;
+  for(let item of cart){
+    html += "<p>"+item.name+" - P"+item.price+"</p>";
+    total += item.price;
+  }
+  document.getElementById("cartItems").innerHTML = html || "Cart is empty";
+  document.getElementById("total").innerText = total;
+}
+function checkout(){
+  if(cart.length === 0){ alert("Cart is empty!"); return; }
+  alert("Order confirmed! Thank you for shopping with SHOPHUB CDO!");
+  cart = [];
+  document.getElementById("cartCount").innerText = 0;
+  showCart();
+}
+showProducts();
+</script>
+</body>
+</html>
